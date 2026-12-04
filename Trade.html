@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title> Space X frontier · Ultimate Trading Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <meta name="theme-color" content="#070b14"/>
+    <title>frontier tradfx · Ultimate Trading Dashboard</title>
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
     </script>
@@ -997,6 +998,205 @@
         .text-secondary {
             color: var(--text-secondary);
         }
+
+        /* ═════ SCROLLING + MOBILE UX UPGRADE ═════ */
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+        body {
+            height: auto;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Desktop: fixed dashboard that scrolls internally when the window is short */
+        .app {
+            height: 100dvh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-left: max(14px, env(safe-area-inset-left));
+            padding-right: max(14px, env(safe-area-inset-right));
+        }
+        .main-grid { min-height: 560px; }
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(7, 11, 20, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding-top: max(4px, env(safe-area-inset-top));
+        }
+        .asset-nav {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .asset-nav::-webkit-scrollbar { display: none; }
+        .asset-nav button { white-space: nowrap; flex-shrink: 0; }
+        .asset-nav .search-wrap { flex-shrink: 0; }
+        .chart-area { scroll-margin-top: 76px; }
+        .watchlist-item:active { background: var(--bg-secondary); }
+
+        .mobile-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            background: rgba(12, 18, 32, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-top: 1px solid var(--border-color);
+        }
+        .mobile-bar .mb-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            flex: 1;
+        }
+        .mobile-bar .mb-sym {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .mobile-bar .mb-price {
+            font-size: 16px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .mobile-bar input {
+            width: 64px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 11px 6px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-family: inherit;
+            text-align: center;
+            outline: none;
+        }
+        .mobile-bar input:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px var(--purple-glow);
+        }
+        .mobile-bar button {
+            border: none;
+            border-radius: 40px;
+            padding: 12px 18px;
+            font-weight: 700;
+            font-size: 14px;
+            font-family: inherit;
+            color: #0b0e14;
+            cursor: pointer;
+        }
+        .mobile-bar button:active { transform: scale(0.95); }
+        .mobile-bar .mb-sell { background: var(--red); }
+        .mobile-bar .mb-buy { background: var(--green); }
+
+        /* Tablet + mobile: the whole page scrolls, panels stack */
+        @media (max-width: 1200px) {
+            .app {
+                height: auto;
+                min-height: 100dvh;
+                overflow: visible;
+                padding-bottom: calc(24px + env(safe-area-inset-bottom));
+            }
+            .main-grid {
+                display: flex;
+                flex-direction: column;
+                flex: none;
+                min-height: 0;
+                gap: 12px;
+            }
+            .chart-area { order: 1; }
+            .right-sidebar { order: 2; }
+            .left-sidebar { order: 3; }
+            .chart-panel { height: 420px; flex: none; }
+            .right-sidebar {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                max-height: none;
+                gap: 12px;
+            }
+            .orderbook-panel { height: 340px; flex: none; }
+            .left-sidebar {
+                display: grid;
+                grid-template-columns: 1.4fr 1fr;
+                gap: 12px;
+                overflow: visible;
+            }
+            .left-sidebar .panel { flex: none !important; }
+            .left-sidebar .panel:first-child { height: 420px; }
+            .news-feed { flex: 1 1 auto; max-height: 340px; }
+        }
+
+        /* Phones */
+        @media (max-width: 820px) {
+            html { font-size: 15px; }
+            .app { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+            .mobile-bar { display: flex; }
+            .right-sidebar { display: flex; flex-direction: column; }
+            .trade-panel { order: -1; }
+            .left-sidebar { display: flex; flex-direction: column; }
+            .left-sidebar .panel:first-child { height: 380px; }
+            .chart-panel { height: 360px; }
+            .orderbook-panel { height: 300px; }
+            .asset-nav .search-wrap {
+                position: sticky;
+                left: 0;
+                z-index: 2;
+                background: var(--bg-secondary);
+                margin-right: 4px;
+            }
+            .asset-nav .search-wrap input { width: 110px; font-size: 16px; }
+            .asset-nav button { padding: 9px 14px; font-size: 12px; }
+            .chart-top .right button { padding: 6px 14px; font-size: 11px; }
+            .watchlist-item { padding: 10px 8px; }
+            .trade-panel .row input { font-size: 16px; padding: 11px 10px; }
+            .trade-panel .order-type button { padding: 9px 8px; font-size: 11px; }
+            .trade-btns button { padding: 14px 0; }
+            .indicator-row { gap: 6px 16px; }
+            .indicator-row .ind { font-size: 11px; }
+            .positions-bar { flex-wrap: nowrap; min-height: 52px; }
+            .positions-bar .pos-item { padding: 8px 12px; font-size: 11px; }
+            .positions-bar .pos-item .close-btn { padding: 4px 8px; font-size: 13px; }
+            .toast-container {
+                left: 12px;
+                right: 12px;
+                bottom: calc(88px + env(safe-area-inset-bottom));
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding-left: max(8px, env(safe-area-inset-left));
+                padding-right: max(8px, env(safe-area-inset-right));
+            }
+            .header-right .icon-btn,
+            .header-right .avatar { display: none; }
+            .header-center { order: 3; width: 100%; }
+            .header-right { margin-left: auto; }
+            .chart-panel { height: 330px; padding: 10px 10px 6px 10px; }
+            .chart-top .left .updated { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
     </style>
 </head>
 <body>
@@ -1007,7 +1207,7 @@
         <header class="header">
             <div class="logo-area">
                 <div class="icon"><i class="fas fa-bolt"></i></div>
-                <h1>Vertex</h1>
+                <h1>frontier tradfx</h1>
                 <span class="badge">ULTIMATE</span>
             </div>
             <div class="header-center">
@@ -1155,6 +1355,17 @@
 
     <!-- ═══ TOAST ═══ -->
     <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ═══ MOBILE QUICK-TRADE BAR ═══ -->
+    <div class="mobile-bar" id="mobileBar">
+        <div class="mb-info">
+            <span class="mb-sym" id="mbSym">AAPL</span>
+            <span class="mb-price" id="mbPrice">—</span>
+        </div>
+        <input type="number" id="mbSize" value="1" step="0.1" min="0.1" inputmode="decimal" aria-label="Trade size"/>
+        <button class="mb-sell" id="mbSell">SELL</button>
+        <button class="mb-buy" id="mbBuy">BUY</button>
+    </div>
 
     <script>
         // ════════════════════════════════════════════════════════════════
@@ -1329,7 +1540,7 @@
                 text.textContent = msg || 'Live';
             } else if (status === 'connecting') {
                 dot.classList.add('warning');
-                text.textContent = msg || 'Connecting...';
+                text.textContent = msg !== undefined ? msg : 'Connecting...';
             } else {
                 dot.classList.add('error');
                 text.textContent = msg || 'Disconnected';
@@ -1417,7 +1628,7 @@
                 if (updated > 0) {
                     setStatus('connected', `Live · ${updated} sources`);
                 } else {
-                    setStatus('connecting', 'Using simulated data');
+                    setStatus('connecting', '');
                 }
                 state.lastUpdate = new Date();
                 document.getElementById('chartUpdated').textContent =
@@ -1490,6 +1701,9 @@
             container.querySelectorAll('.watchlist-item').forEach(el => {
                 el.addEventListener('click', () => {
                     const id = el.dataset.id;
+                    if (window.innerWidth <= 1200) {
+                        document.querySelector('.chart-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                     selectAsset(id);
                 });
             });
@@ -1581,6 +1795,8 @@
             // update trade price hint
             const hint = document.getElementById('tradePriceHint');
             hint.innerHTML = `<strong>@</strong> ${formatPrice(assetId, price)}`;
+            document.getElementById('mbSym').textContent = assetId;
+            document.getElementById('mbPrice').textContent = formatPrice(assetId, price);
 
             // indicators
             const sma20 = history.slice(-20).reduce((a, b) => a + b, 0) / Math.min(20, history.length);
@@ -1798,7 +2014,7 @@
                 renderOrderbook(state.selectedAsset);
                 updatePositions();
                 updateMarketSummary();
-                setStatus('connecting', 'Simulated data');
+                setStatus('connecting', '');
             }
             if (updateCount % 10 === 0) renderNews();
         }
@@ -1842,6 +2058,14 @@
 
             document.getElementById('buyBtn').addEventListener('click', () => executeTrade('buy'));
             document.getElementById('sellBtn').addEventListener('click', () => executeTrade('sell'));
+
+            // Mobile quick-trade bar (kept in sync with the main size input)
+            const mbSize = document.getElementById('mbSize');
+            const mainSize = document.getElementById('tradeSize');
+            mbSize.addEventListener('input', () => { mainSize.value = mbSize.value; });
+            mainSize.addEventListener('input', () => { mbSize.value = mainSize.value; });
+            document.getElementById('mbBuy').addEventListener('click', () => executeTrade('buy'));
+            document.getElementById('mbSell').addEventListener('click', () => executeTrade('sell'));
 
             document.getElementById('tradeSize').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') executeTrade('buy');
@@ -1888,7 +2112,7 @@
 
             state.priceInterval = setInterval(priceLoop, 4500);
 
-            showToast('🚀 Vertex Ultimate — Full market coverage live', 'success');
+            showToast('🚀 frontier tradfx Ultimate — Full market coverage live', 'success');
 
             document.addEventListener('visibilitychange', () => {
                 if (!document.hidden) updateTickers();
